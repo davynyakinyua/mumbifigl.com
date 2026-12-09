@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+
 html {
     font-size:100%;
 }
@@ -11,7 +14,7 @@ body {
     margin:0;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    font-family:"Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family:"Nunito ", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 input, button, textarea, select {
@@ -108,8 +111,8 @@ a {
 .content-box {
     display:flex;
     align-items:center;
-    background-color:white;
-    height:15vh;
+    background-color:rgb(242, 242, 237);
+    height:10vh;
     border-radius:9999px;
     gap:3rem;
     color:#f3b81b;
@@ -136,4 +139,8 @@ a {
 .text-container {
     flex-grow: 3;
     text-align: start;
+    font-family: "Special Elite", "Special Elite Fallback";
+    letter-spacing: 0.33em;
+    color:rgb(138, 76, 0);
+    line-height:1;
 }

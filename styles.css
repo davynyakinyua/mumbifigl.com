@@ -169,3 +169,55 @@ a {
     display:flex;
     justify-content:space-around;
 }
+
+
+/* styles for the footer section */
+.footer {
+    background-color:#bf9e25;
+    display:flex;
+    flex-direction:column;
+    gap:0.3rem;
+    padding-bottom:2rem;
+}
+
+.footer section {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+form input {
+    background-color:black;
+    color:white;
+    padding:0.5rem;
+    border:none;
+}
+
+form button {
+    background-color:#244630;
+    color:rgb(21, 21, 19);
+    padding:0.5rem 1rem;
+    border-radius:0.6rem;
+    font-weight:bold;
+    cursor:pointer;
+    border:none;
+}
+
+.footer-socials {
+    display:flex;
+    gap:1rem;
+    padding:0.5rem;
+
+}
+
+
+
+.footer-legal {
+    display:flex;
+    justify-content:space-around;
+    width:20vw;
+    margin:auto;
+    align-items:center;
+
+}

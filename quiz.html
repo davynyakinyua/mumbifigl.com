@@ -17,6 +17,7 @@
             --font-display: "Special Elite", Georgia, serif; --radius-btn: 0.6rem; --shadow-soft: 0 8px 24px rgba(21, 21, 19, 0.12);
         }
         *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body { margin: 0; font-family: var(--font-sans); color: var(--ink-dark); background: var(--main-bg); min-height: 100vh; display: flex; flex-direction: column; }
         a { text-decoration: none; color: inherit; }
         .header { background: var(--header-bg); padding: 0.75rem clamp(1rem, 4vw, 2.5rem) 1rem; border-bottom: 1px solid rgba(21,21,19,.08); }
@@ -27,8 +28,22 @@
         .nav a:hover, .nav a[aria-current="page"] { background: rgba(21,21,19,.12); }
         .menu-toggle { display: none; background: var(--ink-dark); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.45rem 0.75rem; font-weight: 700; cursor: pointer; }
         .main { flex: 1; padding: 2rem clamp(1rem, 3vw, 2rem); }
-        .quiz-wrap { width: min(820px, 100%); margin: 0 auto; background: var(--container-bg); padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 1.5rem; display: grid; gap: 1.5rem; }
-        .quiz-wrap h1 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); letter-spacing: 0.08em; }
+        .quiz-wrap { width: min(860px, 100%); margin: 0 auto; background: var(--container-bg); padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 1.5rem; display: grid; gap: 1.75rem; }
+        .quiz-wrap h1, .quiz-wrap h2 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); letter-spacing: 0.06em; }
+        .hero-edu { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 1.5rem; align-items: center; background: var(--pill-bg); padding: 1.35rem; border-radius: 1.25rem; box-shadow: var(--shadow-soft); }
+        .hero-arch { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 120px 120px 16px 16px; box-shadow: var(--shadow-soft); }
+        .edu-copy { display: grid; gap: 0.65rem; }
+        .edu-copy p, .edu-card p { margin: 0; }
+        .edu-card { background: var(--pill-bg); padding: 1.35rem 1.5rem; border-radius: 1.25rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.7rem; }
+        .quiz-cta-band { background: #242124; color: var(--ink-light); padding: 1.25rem 1.5rem; border-radius: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: var(--shadow-soft); }
+        .quiz-cta-band h2 { color: #bf9e37; margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.45rem); }
+        .styles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .style-card { background: var(--option-bg); border: 1px solid var(--option-border); border-radius: 1rem; padding: 1.15rem 1.25rem; display: grid; gap: 0.45rem; align-content: start; }
+        .style-card h3 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); font-size: 1.05rem; }
+        .style-card ul { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.3rem; }
+        .style-belief { margin: 0.25rem 0 0; font-weight: 700; color: var(--ink-dark); }
+        .why-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+        .quiz-section { border-top: 2px solid rgba(21,21,19,.12); padding-top: 1.5rem; display: grid; gap: 1.25rem; }
         .question-block { border: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
         .question-title { margin: 0 0 0.15rem 0.35rem; font-size: clamp(1.02rem, 1.8vw, 1.2rem); font-weight: 700; }
         .question-card { background: var(--pill-bg); padding: 1.15rem 1.25rem; border-radius: 1.25rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.7rem; }
@@ -36,11 +51,17 @@
         .option-label input[type="radio"] { accent-color: var(--forest-btn); }
         .option-label:has(input:checked) { border-color: var(--forest-btn); background: #e8dab0; font-weight: 600; }
         .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-        .gold-button { background: var(--gold-btn); color: var(--ink-dark); border: none; border-radius: var(--radius-btn); padding: 0.65rem 1.25rem; font-weight: 700; cursor: pointer; }
-        .btn-forest { background: var(--forest-btn); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.65rem 1.25rem; font-weight: 700; cursor: pointer; }
+        .gold-button { background: var(--gold-btn); color: var(--ink-dark); border: none; border-radius: var(--radius-btn); padding: 0.65rem 1.25rem; font-weight: 700; cursor: pointer; display: inline-block; }
+        .btn-forest { background: var(--forest-btn); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.65rem 1.25rem; font-weight: 700; cursor: pointer; display: inline-block; }
         .result-card { display: none; background: #242124; color: var(--ink-light); padding: 1.5rem; border-radius: 1.25rem; gap: 0.75rem; }
         .result-card.is-visible { display: grid; }
         .result-card h2 { margin: 0; color: #bf9e37; font-family: var(--font-display); }
+        .result-lines { display: grid; gap: 0.35rem; }
+        .result-lines p { margin: 0; }
+        .result-reminder { border-top: 1px solid rgba(191, 158, 55, 0.35); padding-top: 0.85rem; display: grid; gap: 0.25rem; }
+        .result-reminder h3 { margin: 0; font-family: var(--font-display); color: #bf9e37; font-size: 1.05rem; }
+        .result-reminder p { margin: 0; font-size: 0.95rem; color: #e2dcc8; }
+        .result-breakdown { margin: 0; font-size: 0.9rem; color: #cfc6aa; }
         .footer { display: flex; flex-direction: column; width: 100%; }
         .footer-follow-band { background-color: var(--footer-top-bg); padding: 1.15rem 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
         .footer-follow-heading { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.55rem); letter-spacing: 0.24em; color: var(--ink-dark); font-weight: 400; }
@@ -60,7 +81,7 @@
         .footer-globe svg { width: 32px; height: 32px; }
         .footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-top: 0.1rem; }
         .footer-legal a { color: var(--ink-dark); font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
-        @media (max-width: 680px) { .menu-toggle { display: inline-flex; } .nav { display: none; width: 100%; flex-direction: column; } .nav.is-open { display: flex; } .footer-follow-heading, .footer-email-heading { letter-spacing: 0.12em; } }
+        @media (max-width: 680px) { .menu-toggle { display: inline-flex; } .nav { display: none; width: 100%; flex-direction: column; } .nav.is-open { display: flex; } .hero-edu { grid-template-columns: 1fr; } .footer-follow-heading, .footer-email-heading { letter-spacing: 0.12em; } }
     </style>
 </head>
 <body>
@@ -80,15 +101,98 @@
     </header>
     <main class="main">
         <section class="quiz-wrap">
-            <div><h1>Free Attachment Style Quiz</h1><p>Answer each prompt honestly to discover your current relational pattern and next inner-work step.</p></div>
-            <form id="quiz-form" style="display:grid;gap:1.25rem;">
-                <div id="questions-container" style="display:grid;gap:1.35rem;"></div>
-                <div class="btn-row"><button type="submit" class="btn-forest">Reveal My Attachment Style</button><button type="reset" class="gold-button" id="reset-quiz">Reset</button></div>
-            </form>
-            <article class="result-card" id="quiz-result" aria-live="polite">
-                <h2 id="result-title"></h2><p id="result-summary"></p>
-                <div class="btn-row"><a class="gold-button" href="./sessions.html">Book a 1:1 Alignment Session</a><a class="btn-forest" href="./offers.html">Explore The Alignment Sanctum</a></div>
+            <div class="hero-edu">
+                <img class="hero-arch" src="./static/img/sky.jpeg" alt="Caregiver and child connection">
+                <div class="edu-copy">
+                    <h1>Healing by Attachment Theory</h1>
+                    <p>Attachment theory is a psychological framework that explains how our earliest relationships shape the way we connect, bond and feel safe with others especially in close relationships.</p>
+                    <p>Those early patterns become internal working models that influence how we relate as adults.</p>
+                </div>
+            </div>
+
+            <article class="edu-card">
+                <h2>Integrated Attachment Theory</h2>
+                <p>This is a revolutionary, proprietary healing model developed by Thais Gibson that redefines how we understand, develop and transform ourselves and our relationships.</p>
+                <p>It focuses on unlocking and reprogramming the subconscious mind, the key part of our brain responsible for 95% of what keeps people stuck in their personal and relationship patterns. (source PDS)</p>
             </article>
+
+            <div class="quiz-cta-band">
+                <h2>Attachment Style Quiz</h2>
+                <a class="gold-button" href="#take-quiz">Take here</a>
+            </div>
+
+            <article class="edu-card">
+                <h2>The Four Attachment Styles</h2>
+                <div class="styles-grid">
+                    <div class="style-card">
+                        <h3>Secure Attachment</h3>
+                        <ul>
+                            <li>Feels safe with closeness and independence</li>
+                            <li>Can trust, communicate needs and self-soothe</li>
+                        </ul>
+                        <p class="style-belief">Belief: I am worthy and others are reliable</p>
+                    </div>
+                    <div class="style-card">
+                        <h3>Anxious (Preoccupied) Attachment</h3>
+                        <ul>
+                            <li>Craves closeness, fears abandonment</li>
+                            <li>Hyper-aware of others' moods and signals</li>
+                        </ul>
+                        <p class="style-belief">Belief: I must stay close to be loved</p>
+                    </div>
+                    <div class="style-card">
+                        <h3>Avoidant (Dismissive) Attachment</h3>
+                        <ul>
+                            <li>Values independence, avoids vulnerability</li>
+                            <li>Suppresses needs, pulls away when things get close</li>
+                        </ul>
+                        <p class="style-belief">Belief: I am safer relying on myself</p>
+                    </div>
+                    <div class="style-card">
+                        <h3>Fearful-Avoidant (Disorganized) Attachment</h3>
+                        <ul>
+                            <li>Wants closeness but fears it at the same time</li>
+                            <li>Push-pull dynamics, intimacy feels unsafe</li>
+                        </ul>
+                        <p class="style-belief">Belief: I want love, but it may hurt or disappear.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="edu-card">
+                <h2>Why Attachment Theory Matters</h2>
+                <p>Attachment theory helps explain:</p>
+                <ul class="why-list">
+                    <li>Relationship patterns that repeat despite good intentions</li>
+                    <li>Emotional triggers around closeness, rejection or distance</li>
+                    <li>Why logic alone doesn't fix relationship pain</li>
+                    <li>Most importantly, it shows that attachment styles are learned and therefore changeable</li>
+                </ul>
+                <p>Attachment style is not your identity; it is a nervous system pattern that was shaped by past experiences.</p>
+                <p>With awareness, safety and self-connection, people can move toward earned secure attachment even if childhood was inconsistent or painful.</p>
+            </article>
+
+            <section class="quiz-section" id="take-quiz">
+                <div>
+                    <h2>Free Attachment Style Quiz</h2>
+                    <p>Answer each prompt honestly to discover your current relational pattern and next inner-work step.</p>
+                </div>
+                <form id="quiz-form" style="display:grid;gap:1.25rem;">
+                    <div id="questions-container" style="display:grid;gap:1.35rem;"></div>
+                    <div class="btn-row"><button type="submit" class="btn-forest">Reveal My Attachment Style</button><button type="reset" class="gold-button" id="reset-quiz">Reset</button></div>
+                </form>
+                <article class="result-card" id="quiz-result" aria-live="polite">
+                    <h2 id="result-title"></h2>
+                    <div class="result-lines" id="result-lines"></div>
+                    <p class="result-breakdown" id="result-breakdown"></p>
+                    <div class="result-reminder">
+                        <h3>A gentle reminder</h3>
+                        <p>Attachment styles are patterns, not identities.</p>
+                        <p>They can soften, shift, and heal.</p>
+                    </div>
+                    <div class="btn-row"><a class="gold-button" href="./sessions.html">Book a 1:1 Alignment Session</a><a class="btn-forest" href="./offers.html">Explore The Alignment Sanctum</a></div>
+                </article>
+            </section>
         </section>
     </main>
     <footer class="footer">
@@ -107,26 +211,170 @@
     <script>
         (() => {
             const QUESTIONS = [
-                { q: "1. When a close relationship feels distant, what is your first instinct?", opts: [{ label: "Communicate calmly and check in", style: "secure" }, { label: "Overthink and seek reassurance", style: "anxious" }, { label: "Pull back and focus on self-reliance", style: "avoidant" }] },
-                { q: "2. How do you handle boundaries and vulnerability?", opts: [{ label: "Hold firm boundaries while staying open", style: "secure" }, { label: "Accommodate others to keep peace", style: "anxious" }, { label: "Keep emotions guarded until certain", style: "avoidant" }] },
-                { q: "3. In conflict, which pattern shows up most often?", opts: [{ label: "Repair-oriented dialogue", style: "secure" }, { label: "Urgency to resolve immediately", style: "anxious" }, { label: "Shutting down or delaying the talk", style: "avoidant" }] },
-                { q: "4. What supports your spiritual and emotional steadiness?", opts: [{ label: "Consistent prayer, rest, and honest reflection", style: "secure" }, { label: "External validation and group check-ins", style: "anxious" }, { label: "Solitary routines with minimal dependence", style: "avoidant" }] }
+                {
+                    q: "1. When I feel emotionally close to someone, I usually:",
+                    opts: [
+                        { label: "A — Feel comfortable and grounded", style: "secure" },
+                        { label: "B — Feel relieved but also worried it could disappear", style: "anxious" },
+                        { label: "C — Feel slightly tense or crowded", style: "avoidant" },
+                        { label: "D — Feel both longing and fear at the same time", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "2. When someone I care about pulls away, I tend to:",
+                    opts: [
+                        { label: "A — Trust the connection and stay calm", style: "secure" },
+                        { label: "B — Worry I did something wrong", style: "anxious" },
+                        { label: "C — Pull back too or distract myself", style: "avoidant" },
+                        { label: "D — Feel panicked, triggered, or torn inside", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "3. In relationships, my biggest fear is:",
+                    opts: [
+                        { label: "A — Losing mutual connection (but I trust myself to cope)", style: "secure" },
+                        { label: "B — Being abandoned or replaced", style: "anxious" },
+                        { label: "C — Losing my independence", style: "avoidant" },
+                        { label: "D — Being hurt after opening up", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "4. When conflict arises, I usually:",
+                    opts: [
+                        { label: "A — Talk it through openly", style: "secure" },
+                        { label: "B — Feel overwhelmed and seek reassurance", style: "anxious" },
+                        { label: "C — Shut down or avoid the discussion", style: "avoidant" },
+                        { label: "D — Swing between wanting closeness and distance", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "5. If someone becomes emotionally needy, I feel:",
+                    opts: [
+                        { label: "A — Compassionate but aware of my boundaries", style: "secure" },
+                        { label: "B — Needed, but also pressured", style: "anxious" },
+                        { label: "C — Uncomfortable or irritated", style: "avoidant" },
+                        { label: "D — Conflicted — I want to help but feel trapped", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "6. Growing up, my caregivers were mostly:",
+                    opts: [
+                        { label: "A — Consistent and emotionally available", style: "secure" },
+                        { label: "B — Loving but inconsistent", style: "anxious" },
+                        { label: "C — Emotionally distant or overly independent", style: "avoidant" },
+                        { label: "D — Unpredictable or emotionally unsafe", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "7. When I express my needs, I expect:",
+                    opts: [
+                        { label: "A — To be heard and considered", style: "secure" },
+                        { label: "B — To be too much", style: "anxious" },
+                        { label: "C — To be ignored or dismissed", style: "avoidant" },
+                        { label: "D — Mixed reactions — warmth and rejection", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "8. In intimacy, I tend to:",
+                    opts: [
+                        { label: "A — Feel present and connected", style: "secure" },
+                        { label: "B — Seek reassurance and closeness", style: "anxious" },
+                        { label: "C — Create emotional distance", style: "avoidant" },
+                        { label: "D — Crave intimacy but feel unsafe inside it", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "9. When someone really sees me, I feel:",
+                    opts: [
+                        { label: "A — Appreciated", style: "secure" },
+                        { label: "B — Relieved but exposed", style: "anxious" },
+                        { label: "C — Uncomfortable", style: "avoidant" },
+                        { label: "D — Deeply seen and deeply afraid", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "10. When a relationship feels stable, I:",
+                    opts: [
+                        { label: "A — Relax into it", style: "secure" },
+                        { label: "B — Stay alert for signs of change", style: "anxious" },
+                        { label: "C — Feel an urge to pull away", style: "avoidant" },
+                        { label: "D — Feel calm one moment, anxious the next", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "11. My default response to emotional pain is:",
+                    opts: [
+                        { label: "A — Self-soothing and reaching out", style: "secure" },
+                        { label: "B — Overthinking and seeking reassurance", style: "anxious" },
+                        { label: "C — Detaching and staying busy", style: "avoidant" },
+                        { label: "D — Freezing, numbing, or swinging between extremes", style: "fearful" }
+                    ]
+                },
+                {
+                    q: "12. Deep down, my core belief in relationships is:",
+                    opts: [
+                        { label: "A — “I am lovable and safe to connect.”", style: "secure" },
+                        { label: "B — “I might lose love if I’m not careful.”", style: "anxious" },
+                        { label: "C — “I’m safer relying on myself.”", style: "avoidant" },
+                        { label: "D — “I want love, but it feels dangerous.”", style: "fearful" }
+                    ]
+                }
             ];
             const PROFILES = {
-                secure: { title: "Grounded / Secure Alignment", summary: "You carry a steady capacity for trust, boundaries, and repair." },
-                anxious: { title: "Reassurance-Seeking / Anxious Pattern", summary: "Inner work focuses on nervous-system regulation and anchored identity." },
-                avoidant: { title: "Hyper-Independent / Avoidant Pattern", summary: "Inner work focuses on safe vulnerability and asking for aligned support." }
+                secure: {
+                    letter: "A",
+                    title: "Secure Attachment",
+                    lines: [
+                        "You generally feel safe with closeness and independence.",
+                        "You trust yourself and others to navigate connection and conflict.",
+                        "This doesn’t mean you never struggle — it means your nervous system learned safety in relationships."
+                    ]
+                },
+                anxious: {
+                    letter: "B",
+                    title: "Anxious Attachment",
+                    lines: [
+                        "You deeply value connection and closeness.",
+                        "You may fear abandonment or feel unsettled when there is emotional distance.",
+                        "Your sensitivity is not a flaw.",
+                        "It developed to keep connection alive."
+                    ]
+                },
+                avoidant: {
+                    letter: "C",
+                    title: "Avoidant Attachment",
+                    lines: [
+                        "You value independence and self-reliance.",
+                        "Too much closeness may feel overwhelming or intrusive.",
+                        "Your need for space makes sense.",
+                        "It once protected you."
+                    ]
+                },
+                fearful: {
+                    letter: "D",
+                    title: "Fearful-Avoidant (Disorganized) Attachment",
+                    lines: [
+                        "You long for connection but feel unsafe when it appears.",
+                        "Your system learned that love can bring both comfort and pain.",
+                        "Nothing is wrong with you.",
+                        "Your nervous system adapted to survive."
+                    ]
+                }
             };
             document.getElementById("questions-container").innerHTML = QUESTIONS.map((item, idx) => `<fieldset class="question-block"><legend class="question-title">${item.q}</legend><div class="question-card">${item.opts.map((opt) => `<label class="option-label"><input type="radio" name="q${idx}" value="${opt.style}" required><span>${opt.label}</span></label>`).join("")}</div></fieldset>`).join("");
             document.querySelector(".menu-toggle")?.addEventListener("click", () => document.getElementById("primary-nav").classList.toggle("is-open"));
             document.getElementById("quiz-form").addEventListener("submit", (e) => {
                 e.preventDefault();
-                const counts = { secure: 0, anxious: 0, avoidant: 0 };
-                new FormData(e.target).forEach((v) => counts[v]++);
+                const counts = { secure: 0, anxious: 0, avoidant: 0, fearful: 0 };
+                new FormData(e.target).forEach((v) => { if (v in counts) counts[v]++; });
                 const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
-                document.getElementById("result-title").textContent = PROFILES[top].title;
-                document.getElementById("result-summary").textContent = PROFILES[top].summary;
-                document.getElementById("quiz-result").classList.add("is-visible");
+                const profile = PROFILES[top];
+                document.getElementById("result-title").textContent = `Mostly ${profile.letter} → ${profile.title}`;
+                document.getElementById("result-lines").innerHTML = profile.lines.map((line) => `<p>${line}</p>`).join("");
+                document.getElementById("result-breakdown").textContent = `Score breakdown: A (Secure) ${counts.secure} · B (Anxious) ${counts.anxious} · C (Avoidant) ${counts.avoidant} · D (Fearful-Avoidant) ${counts.fearful}`;
+                const card = document.getElementById("quiz-result");
+                card.classList.add("is-visible");
+                card.scrollIntoView({ behavior: "smooth", block: "nearest" });
             });
             document.getElementById("reset-quiz").addEventListener("click", () => document.getElementById("quiz-result").classList.remove("is-visible"));
             document.getElementById("newsletter-form").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); alert("Subscribed!"); });

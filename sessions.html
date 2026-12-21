@@ -27,16 +27,23 @@
         .menu-toggle { display: none; background: var(--ink-dark); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.45rem 0.75rem; font-weight: 700; cursor: pointer; }
         .main { flex: 1; padding: 2rem clamp(1rem, 3vw, 2rem); }
         .wrap { width: min(960px, 100%); margin: 0 auto; background: var(--container-bg); padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 1.5rem; display: grid; gap: 1.25rem; }
-        .wrap h1 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); }
-        .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
-        .tier { background: var(--pill-bg); padding: 1.25rem; border-radius: 1rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.6rem; align-content: start; }
-        .tier h2 { margin: 0; font-size: 1.15rem; color: var(--ink-brown); }
-        .booking-card { background: var(--pill-bg); padding: 1.5rem; border-radius: 1rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.85rem; }
-        .booking-card input, .booking-card select, .booking-card textarea { padding: 0.65rem 0.8rem; border-radius: 0.5rem; border: 1px solid rgba(21,21,19,.2); width: 100%; }
-        .gold-button { background: var(--gold-btn); color: var(--ink-dark); border: none; border-radius: var(--radius-btn); padding: 0.6rem 1rem; font-weight: 700; cursor: pointer; justify-self: start; }
-        .btn-forest { background: var(--forest-btn); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.7rem 1.25rem; font-weight: 700; cursor: pointer; justify-self: start; }
-        .confirmation { display: none; background: #242124; color: #bf9e37; padding: 1rem 1.25rem; border-radius: 0.75rem; font-weight: 700; }
-        .confirmation.is-visible { display: block; }
+        .intro-banner { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
+        .intro-thumb { width: 88px; height: 88px; border-radius: 18px; object-fit: cover; flex-shrink: 0; box-shadow: var(--shadow-soft); }
+        .wrap h1 { margin: 0 0 0.25rem; font-family: var(--font-display); color: var(--ink-brown); font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+        .intro-copy { margin: 0; display: grid; gap: 0.25rem; }
+        .intro-copy p { margin: 0; }
+        .intro-copy a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+        .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .tier { position: relative; overflow: hidden; border-radius: 1.25rem; box-shadow: var(--shadow-soft); min-height: 170px; display: grid; align-content: center; text-align: center; background-color: var(--pill-bg); background-size: cover; background-position: center; }
+        .tier::before { content: ""; position: absolute; inset: 0; background: rgba(242, 242, 237, 0.82); }
+        .tier-content { position: relative; z-index: 1; padding: 1.35rem; display: grid; gap: 0.45rem; justify-items: center; color: var(--ink-dark); }
+        .tier-banner-sky { background-image: url("./static/img/sky.jpeg"); }
+        .tier-banner-bird { background-image: url("./static/img/bird.jpeg"); }
+        .tier-banner-pen { background-image: url("./static/img/pen.jpeg"); }
+        .tier h2 { margin: 0; font-family: var(--font-display); font-size: 1.08rem; color: var(--ink-dark); letter-spacing: 0.04em; }
+        .tier-desc { margin: 0; font-size: 0.94rem; }
+        .tier-price { margin: 0; font-weight: 700; color: var(--ink-brown); }
+        .gold-button { background: var(--gold-btn); color: var(--ink-dark); border: none; border-radius: var(--radius-btn); padding: 0.55rem 1.05rem; font-weight: 700; cursor: pointer; display: inline-block; }
         .footer { display: flex; flex-direction: column; width: 100%; }
         .footer-follow-band { background-color: var(--footer-top-bg); padding: 1.15rem 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
         .footer-follow-heading { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.55rem); letter-spacing: 0.24em; color: var(--ink-dark); font-weight: 400; }
@@ -72,21 +79,65 @@
     </header>
     <main class="main">
         <section class="wrap">
-            <div><h1>Sessions 1:1</h1><p>Private coaching for inner work, attachment clarity, and conscious creating.</p></div>
-            <div class="tiers">
-                <article class="tier"><h2>Clarity Call (60 min)</h2><p style="margin:0;">Focused breakthrough session for an immediate decision or relational trigger.</p><button type="button" class="gold-button" data-select-pkg="Clarity Call (60 min)">Select</button></article>
-                <article class="tier"><h2>Alignment Intensive (4 Sessions)</h2><p style="margin:0;">Structured monthly coaching with personalized reflection prompts between calls.</p><button type="button" class="gold-button" data-select-pkg="Alignment Intensive (4 Sessions)">Select</button></article>
+            <div class="intro-banner">
+                <img class="intro-thumb" src="./static/img/logo-640x640.png" alt="Sunflower emblem">
+                <div class="intro-copy">
+                    <h1>Book Your Sessions with Mumbi Figl Rachael</h1>
+                    <p>Thank You for Choosing me as your coach. Choose single 1:1 sessions or Package Sessions. For any questions feel free to write to: <a href="mailto:coach@mumbifigl.com">coach@mumbifigl.com</a></p>
+                    <p>I will get back to you in 24 hours 🌻</p>
+                </div>
             </div>
-            <form class="booking-card" id="session-form">
-                <h2 style="margin:0;">Request Your 1:1 Session</h2>
-                <select name="package" id="pkg-select"><option value="Clarity Call (60 min)">Clarity Call (60 min)</option><option value="Alignment Intensive (4 Sessions)">Alignment Intensive (4 Sessions)</option></select>
-                <input type="text" name="name" placeholder="Your name" required>
-                <input type="email" name="email" placeholder="Your email" required>
-                <input type="date" name="preferredDate" required>
-                <textarea name="focus" rows="3" placeholder="What inner-work or creating goal would you like to focus on?"></textarea>
-                <button type="submit" class="btn-forest">Request Booking</button>
-                <div class="confirmation" id="booking-confirm" aria-live="polite"></div>
-            </form>
+
+            <div class="tiers">
+                <article class="tier tier-banner-sky">
+                    <div class="tier-content">
+                        <h2>60 min - Alignment and Clarity @ $180</h2>
+                        <p class="tier-desc">this is for immediate grounding, emotional support and guidance</p>
+                        <p class="tier-price">1 Hour Single Session $180</p>
+                        <a class="gold-button" href="https://calendar.app.google/REPLACE_WITH_60MIN_SINGLE_LINK" target="_blank" rel="noopener noreferrer">Select Date &amp; Time</a>
+                    </div>
+                </article>
+                <article class="tier tier-banner-bird">
+                    <div class="tier-content">
+                        <h2>TWO 60 min - Deep Reset Package $300</h2>
+                        <p class="tier-desc">Double one Hour Sessions with Mumbi Rachael</p>
+                        <p class="tier-price">$300</p>
+                        <a class="gold-button" href="https://calendar.app.google/REPLACE_WITH_60MIN_DOUBLE_LINK" target="_blank" rel="noopener noreferrer">Select Date &amp; Time</a>
+                    </div>
+                </article>
+                <article class="tier tier-banner-pen">
+                    <div class="tier-content">
+                        <h2>FIVE 60 min - CORE SESSIONS PACKAGE</h2>
+                        <p class="tier-desc">Transformation sessions (5 sessions Package)</p>
+                        <p class="tier-price">$510</p>
+                        <a class="gold-button" href="https://calendar.app.google/REPLACE_WITH_60MIN_FIVE_LINK" target="_blank" rel="noopener noreferrer">Select Date &amp; Time</a>
+                    </div>
+                </article>
+                <article class="tier tier-banner-sky">
+                    <div class="tier-content">
+                        <h2>30 Minutes 1:1 - Alignment Check-in</h2>
+                        <p class="tier-desc">30-Minutes Single Coaching Session with Mumbi Rachael</p>
+                        <p class="tier-price">$95</p>
+                        <a class="gold-button" href="https://calendar.app.google/REPLACE_WITH_30MIN_SINGLE_LINK" target="_blank" rel="noopener noreferrer">Select Date &amp; Time</a>
+                    </div>
+                </article>
+                <article class="tier tier-banner-bird">
+                    <div class="tier-content">
+                        <h2>Double (2) 30 Minutes 1:1</h2>
+                        <p class="tier-desc">Two 30 Minutes Coaching Sessions with Mumbi Rachael</p>
+                        <p class="tier-price">$170</p>
+                        <a class="gold-button" href="https://calendar.app.google/REPLACE_WITH_30MIN_DOUBLE_LINK" target="_blank" rel="noopener noreferrer">Select Date &amp; Time</a>
+                    </div>
+                </article>
+                <article class="tier tier-banner-pen">
+                    <div class="tier-content">
+                        <h2>Five (5) 30 minutes 1:1 Sessions</h2>
+                        <p class="tier-desc">Five (5) 30 minutes 1:1 Coaching Sessions with Mumbi Rachael</p>
+                        <p class="tier-price">$410</p>
+                        <a class="gold-button" href="https://calendar.app.google/REPLACE_WITH_30MIN_FIVE_LINK" target="_blank" rel="noopener noreferrer">Select Date &amp; Time</a>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
     <footer class="footer">
@@ -104,13 +155,6 @@
     </footer>
     <script>
         document.querySelector(".menu-toggle")?.addEventListener("click", () => document.getElementById("primary-nav").classList.toggle("is-open"));
-        const pkgSelect = document.getElementById("pkg-select");
-        document.querySelectorAll("[data-select-pkg]").forEach((btn) => btn.addEventListener("click", () => { pkgSelect.value = btn.dataset.selectPkg; pkgSelect.scrollIntoView({ behavior: "smooth", block: "center" }); }));
-        document.getElementById("session-form").addEventListener("submit", (e) => {
-            e.preventDefault(); const fd = new FormData(e.target); const box = document.getElementById("booking-confirm");
-            box.textContent = `Session request logged for ${fd.get("name")} (${fd.get("package")} on ${fd.get("preferredDate")}). Confirmation will be sent to ${fd.get("email")}.`;
-            box.classList.add("is-visible"); e.target.reset();
-        });
         document.getElementById("newsletter-form").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); alert("Subscribed!"); });
     </script>
 </body>

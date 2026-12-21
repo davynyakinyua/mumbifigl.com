@@ -31,10 +31,10 @@
         .offers-wrap h1 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); }
         .offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
         .offer-card { background: var(--pill-bg); border-radius: 1rem; padding: 1.25rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.75rem; align-content: space-between; }
-        .offer-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 0.75rem; }
-        .offer-card.sanctum { background: var(--sanctum-bg); color: var(--ink-light); }
-        .offer-card.sanctum h2 { color: var(--sanctum-gold); }
+        .offer-icon { width: 100%; height: 150px; border-radius: 0.75rem; background: #f0e6c7; border: 1px solid #dfd1a6; display: flex; align-items: center; justify-content: center; color: var(--ink-brown); }
+        .offer-icon svg { width: 84px; height: 84px; }
         .offer-card h2 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); font-size: 1.15rem; }
+        .offer-card p { margin: 0.35rem 0 0; }
         .gold-button { background: var(--gold-btn); color: var(--ink-dark); border: none; border-radius: var(--radius-btn); padding: 0.6rem 1.1rem; font-weight: 700; cursor: pointer; display: inline-block; }
         .btn-forest { background: var(--forest-btn); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.6rem 1.1rem; font-weight: 700; cursor: pointer; display: inline-block; }
         .footer { display: flex; flex-direction: column; width: 100%; }
@@ -72,12 +72,77 @@
     </header>
     <main class="main">
         <section class="offers-wrap">
-            <div><h1>My Offers</h1><p>Guided community spaces, private coaching, and alignment tools.</p></div>
+            <div><h1>My Offers</h1><p>Guided programs, healing work, and alignment pathways.</p></div>
             <div class="offer-grid">
-                <article class="offer-card sanctum"><div><h2>The Alignment Sanctum — $29</h2><p>Ongoing support, teachings, and accountability for godly people maintaining divine alignment.</p></div><a class="gold-button" href="https://www.alignmentsanctum.com/" target="_blank" rel="noopener noreferrer">JOIN $29</a></article>
-                <article class="offer-card"><img src="./static/img/sky.jpeg" alt="Sessions 1:1"><div><h2>Sessions 1:1</h2><p>Personalized inner-work and conscious-creating coaching tailored to your season.</p></div><a class="btn-forest" href="./sessions.html">Book a Session</a></article>
-                <article class="offer-card" id="journal"><img src="./static/img/book.png" alt="Gratitude and Goals Journal"><div><h2>Gratitude &amp; Goals Journal</h2><p>Daily prompts to anchor thankfulness, clarity, and faithful execution.</p></div><button type="button" class="gold-button" data-reserve="Gratitude & Goals Journal">Request Copy</button></article>
-                <article class="offer-card" id="delegates"><img src="./static/img/hod.jpg" alt="Home of Delegates"><div><h2>Home of Delegates</h2><p>Focused cohort space for stewards growing in leadership and spiritual discipline.</p></div><button type="button" class="btn-forest" data-reserve="Home of Delegates">Join Waitlist</button></article>
+                <article class="offer-card" id="attachment-theory">
+                    <div class="offer-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="24" cy="32" r="14" stroke="#8a4c00" fill="rgba(213, 162, 42, 0.25)"/>
+                            <circle cx="40" cy="32" r="14" stroke="#244630" fill="rgba(36, 70, 48, 0.12)"/>
+                            <path d="M32 23.5c-2.5 2.5-2.5 14.5 0 17" stroke="#8a4c00"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Attachment Theory</h2>
+                        <p>Core wounds, beliefs.</p>
+                    </div>
+                    <a class="gold-button" href="./quiz.html">Take the Quiz</a>
+                </article>
+                <article class="offer-card" id="women-embodiment">
+                    <div class="offer-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M32 50c-10-4-16-12-16-22 6 0 12 4 16 10 4-6 10-10 16-10 0 10-6 18-16 22z" stroke="#244630" fill="rgba(36, 70, 48, 0.12)"/>
+                            <path d="M32 38c-5-8-5-17 0-24 5 7 5 16 0 24z" stroke="#8a4c00" fill="rgba(213, 162, 42, 0.35)"/>
+                            <path d="M20 50h24" stroke="#8a4c00"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Women Embodiment Program</h2>
+                        <p>12 Weeks embodiment program based on Proverbs 31.</p>
+                    </div>
+                    <a class="btn-forest" href="./sessions.html">Book Introductory Call</a>
+                </article>
+                <article class="offer-card" id="healing-work">
+                    <div class="offer-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M32 52S12 39 12 24a10 10 0 0 1 20-2 10 10 0 0 1 20 2c0 15-20 28-20 28z" stroke="#8a4c00" fill="rgba(213, 162, 42, 0.2)"/>
+                            <path d="M32 27v14M25 34h14" stroke="#244630"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Healing Work</h2>
+                        <p>Support on inner child, shadow work.</p>
+                    </div>
+                    <a class="gold-button" href="./sessions.html">Book a Session</a>
+                </article>
+                <article class="offer-card" id="manifestation">
+                    <div class="offer-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z" stroke="#8a4c00" fill="rgba(213, 162, 42, 0.3)"/>
+                            <circle cx="48" cy="16" r="3" fill="#244630" stroke="none"/>
+                            <circle cx="16" cy="48" r="2.5" fill="#244630" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Manifestation</h2>
+                        <p>Conscious creating / Law of Assumption.</p>
+                    </div>
+                    <a class="btn-forest" href="./sessions.html">Explore Sessions</a>
+                </article>
+                <article class="offer-card" id="purpose">
+                    <div class="offer-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="32" cy="32" r="20" stroke="#244630" fill="rgba(36, 70, 48, 0.08)"/>
+                            <polygon points="32,16 37,32 32,48 27,32" stroke="#8a4c00" fill="rgba(213, 162, 42, 0.4)"/>
+                            <circle cx="32" cy="32" r="3" fill="#244630" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Purpose</h2>
+                        <p>Step into your purpose.</p>
+                    </div>
+                    <a class="gold-button" href="./sessions.html">Begin Coaching</a>
+                </article>
             </div>
         </section>
     </main>
@@ -96,7 +161,6 @@
     </footer>
     <script>
         document.querySelector(".menu-toggle")?.addEventListener("click", () => document.getElementById("primary-nav").classList.toggle("is-open"));
-        document.querySelectorAll("[data-reserve]").forEach((btn) => btn.addEventListener("click", () => { const email = prompt(`Enter your email to receive details for ${btn.dataset.reserve}:`); if (email) alert(`Saved ${email} for ${btn.dataset.reserve}.`); }));
         document.getElementById("newsletter-form").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); alert("Subscribed!"); });
     </script>
 </body>

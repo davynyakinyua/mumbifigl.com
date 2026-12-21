@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attachment Style Quiz | Divine Alignment Coaching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="icon" href="./static/img/logo-640x640.png" sizes="640x640" type="image/png">
+    <style>
+        :root {
+            --header-bg: #dbb049; --main-bg: #f3b81b; --container-bg: #d5a22a; --footer-top-bg: #d8a735; --footer-bg: #b89014;
+            --pill-bg: #f2f2ed; --option-bg: #f0e6c7; --option-border: #dfd1a6; --gold-btn: #cf950c; --forest-btn: #244630;
+            --ink-dark: #151513; --ink-brown: #8a4c00; --ink-light: #f2f2ed;
+            --font-sans: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-display: "Special Elite", Georgia, serif; --radius-btn: 0.6rem; --shadow-soft: 0 8px 24px rgba(21, 21, 19, 0.12);
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; font-family: var(--font-sans); color: var(--ink-dark); background: var(--main-bg); min-height: 100vh; display: flex; flex-direction: column; }
+        a { text-decoration: none; color: inherit; }
+        .header { background: var(--header-bg); padding: 0.75rem clamp(1rem, 4vw, 2.5rem) 1rem; border-bottom: 1px solid rgba(21,21,19,.08); }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; gap: 1rem; flex-wrap: wrap; }
+        .logo { width: clamp(48px, 7vw, 76px); border-radius: 12px; }
+        .nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-weight: 700; }
+        .nav a { padding: 0.35rem 0.75rem; border-radius: var(--radius-btn); }
+        .nav a:hover, .nav a[aria-current="page"] { background: rgba(21,21,19,.12); }
+        .menu-toggle { display: none; background: var(--ink-dark); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.45rem 0.75rem; font-weight: 700; cursor: pointer; }
+        .main { flex: 1; padding: 2rem clamp(1rem, 3vw, 2rem); }
+        .quiz-wrap { width: min(820px, 100%); margin: 0 auto; background: var(--container-bg); padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 1.5rem; display: grid; gap: 1.5rem; }
+        .quiz-wrap h1 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); letter-spacing: 0.08em; }
+        .question-block { border: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+        .question-title { margin: 0 0 0.15rem 0.35rem; font-size: clamp(1.02rem, 1.8vw, 1.2rem); font-weight: 700; }
+        .question-card { background: var(--pill-bg); padding: 1.15rem 1.25rem; border-radius: 1.25rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.7rem; }
+        .option-label { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.1rem; border-radius: 0.65rem; background: var(--option-bg); border: 1px solid var(--option-border); cursor: pointer; }
+        .option-label input[type="radio"] { accent-color: var(--forest-btn); }
+        .option-label:has(input:checked) { border-color: var(--forest-btn); background: #e8dab0; font-weight: 600; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .gold-button { background: var(--gold-btn); color: var(--ink-dark); border: none; border-radius: var(--radius-btn); padding: 0.65rem 1.25rem; font-weight: 700; cursor: pointer; }
+        .btn-forest { background: var(--forest-btn); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.65rem 1.25rem; font-weight: 700; cursor: pointer; }
+        .result-card { display: none; background: #242124; color: var(--ink-light); padding: 1.5rem; border-radius: 1.25rem; gap: 0.75rem; }
+        .result-card.is-visible { display: grid; }
+        .result-card h2 { margin: 0; color: #bf9e37; font-family: var(--font-display); }
+        .footer { display: flex; flex-direction: column; width: 100%; }
+        .footer-follow-band { background-color: var(--footer-top-bg); padding: 1.15rem 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
+        .footer-follow-heading { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.55rem); letter-spacing: 0.24em; color: var(--ink-dark); font-weight: 400; }
+        .footer-socials { display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+        .social-icon-link { width: 34px; height: 34px; border-radius: 50%; background-color: var(--ink-dark); color: var(--footer-top-bg); display: inline-flex; align-items: center; justify-content: center; }
+        .social-icon-link svg { width: 18px; height: 18px; fill: currentColor; }
+        .footer-main-band { background-color: var(--footer-bg); padding: 1.35rem 1rem 1.75rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.85rem; }
+        .footer-logo-wrap img { width: 58px; height: 58px; object-fit: cover; border-radius: 50%; }
+        .footer-tagline, .footer-email-link { margin: 0; font-size: 1rem; color: var(--ink-dark); }
+        .footer-sanctum-link { font-size: 1rem; color: var(--ink-dark); border-bottom: 1.5px dashed var(--ink-dark); padding-bottom: 0.1rem; }
+        .footer-email-heading { margin: 0.25rem 0 0; font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.5rem); letter-spacing: 0.22em; color: var(--ink-dark); font-weight: 400; }
+        .subscribe-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; width: min(680px, 100%); }
+        .subscribe-form input { flex: 1 1 200px; min-width: 170px; background-color: var(--ink-dark); color: var(--ink-light); padding: 0.7rem 1rem; border: none; border-radius: 0.45rem; font-size: 0.95rem; }
+        .subscribe-form input::placeholder { color: rgba(140, 128, 96, 0.72); }
+        .subscribe-form button { background-color: var(--forest-btn); color: var(--ink-light); padding: 0.7rem 1.45rem; border-radius: 999px; font-weight: 600; cursor: pointer; border: none; white-space: nowrap; }
+        .footer-globe { width: 34px; height: 34px; color: var(--ink-dark); display: inline-flex; align-items: center; justify-content: center; margin-top: 0.15rem; }
+        .footer-globe svg { width: 32px; height: 32px; }
+        .footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-top: 0.1rem; }
+        .footer-legal a { color: var(--ink-dark); font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
+        @media (max-width: 680px) { .menu-toggle { display: inline-flex; } .nav { display: none; width: 100%; flex-direction: column; } .nav.is-open { display: flex; } .footer-follow-heading, .footer-email-heading { letter-spacing: 0.12em; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="./index.html"><img class="logo" src="./static/img/logo-640x640.png" alt="Logo"></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+            <nav class="nav" id="primary-nav">
+                <a href="./index.html">Home</a>
+                <a href="./quiz.html" aria-current="page">Quiz</a>
+                <a href="./blog.html">Blog</a>
+                <a href="./about.html">About</a>
+                <a href="./sessions.html">Sessions 1:1</a>
+                <a href="./offers.html">My Offers</a>
+            </nav>
+        </div>
+    </header>
+    <main class="main">
+        <section class="quiz-wrap">
+            <div><h1>Free Attachment Style Quiz</h1><p>Answer each prompt honestly to discover your current relational pattern and next inner-work step.</p></div>
+            <form id="quiz-form" style="display:grid;gap:1.25rem;">
+                <div id="questions-container" style="display:grid;gap:1.35rem;"></div>
+                <div class="btn-row"><button type="submit" class="btn-forest">Reveal My Attachment Style</button><button type="reset" class="gold-button" id="reset-quiz">Reset</button></div>
+            </form>
+            <article class="result-card" id="quiz-result" aria-live="polite">
+                <h2 id="result-title"></h2><p id="result-summary"></p>
+                <div class="btn-row"><a class="gold-button" href="./sessions.html">Book a 1:1 Alignment Session</a><a class="btn-forest" href="./offers.html">Explore The Alignment Sanctum</a></div>
+            </article>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-follow-band"><h4 class="footer-follow-heading">Follow Me</h4><div class="footer-socials"><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.7V22h2.8z"/></svg></a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.2-3.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a></div></div>
+        <div class="footer-main-band">
+            <div class="footer-logo-wrap"><img src="./static/logo/400PngdpiLogo-150x150.png" alt="Mumbi logo"></div>
+            <p class="footer-tagline">mumbifigl- inspires authentic self</p>
+            <p class="footer-email-link"><a href="mailto:coach@mumbifigl.com">coach@mumbifigl.com</a></p>
+            <a href="https://www.alignmentsanctum.com/" target="_blank" rel="noopener noreferrer" class="footer-sanctum-link">Join The Divine Alignment Sanctum🌻🌻🌻</a>
+            <h4 class="footer-email-heading">Join My Email List</h4>
+            <form class="subscribe-form" id="newsletter-form"><input type="text" name="name" placeholder="Name" required><input type="email" name="email" placeholder="Email" required><button type="submit">Subscribe</button></form>
+            <span class="footer-globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.5" ry="9.5"></ellipse><line x1="2.5" y1="12" x2="21.5" y2="12"></line></svg></span>
+            <div class="footer-legal"><a href="./terms.html">Terms of Service</a><a href="./privacy.html">Privacy Policy</a></div>
+        </div>
+    </footer>
+    <script>
+        (() => {
+            const QUESTIONS = [
+                { q: "1. When a close relationship feels distant, what is your first instinct?", opts: [{ label: "Communicate calmly and check in", style: "secure" }, { label: "Overthink and seek reassurance", style: "anxious" }, { label: "Pull back and focus on self-reliance", style: "avoidant" }] },
+                { q: "2. How do you handle boundaries and vulnerability?", opts: [{ label: "Hold firm boundaries while staying open", style: "secure" }, { label: "Accommodate others to keep peace", style: "anxious" }, { label: "Keep emotions guarded until certain", style: "avoidant" }] },
+                { q: "3. In conflict, which pattern shows up most often?", opts: [{ label: "Repair-oriented dialogue", style: "secure" }, { label: "Urgency to resolve immediately", style: "anxious" }, { label: "Shutting down or delaying the talk", style: "avoidant" }] },
+                { q: "4. What supports your spiritual and emotional steadiness?", opts: [{ label: "Consistent prayer, rest, and honest reflection", style: "secure" }, { label: "External validation and group check-ins", style: "anxious" }, { label: "Solitary routines with minimal dependence", style: "avoidant" }] }
+            ];
+            const PROFILES = {
+                secure: { title: "Grounded / Secure Alignment", summary: "You carry a steady capacity for trust, boundaries, and repair." },
+                anxious: { title: "Reassurance-Seeking / Anxious Pattern", summary: "Inner work focuses on nervous-system regulation and anchored identity." },
+                avoidant: { title: "Hyper-Independent / Avoidant Pattern", summary: "Inner work focuses on safe vulnerability and asking for aligned support." }
+            };
+            document.getElementById("questions-container").innerHTML = QUESTIONS.map((item, idx) => `<fieldset class="question-block"><legend class="question-title">${item.q}</legend><div class="question-card">${item.opts.map((opt) => `<label class="option-label"><input type="radio" name="q${idx}" value="${opt.style}" required><span>${opt.label}</span></label>`).join("")}</div></fieldset>`).join("");
+            document.querySelector(".menu-toggle")?.addEventListener("click", () => document.getElementById("primary-nav").classList.toggle("is-open"));
+            document.getElementById("quiz-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const counts = { secure: 0, anxious: 0, avoidant: 0 };
+                new FormData(e.target).forEach((v) => counts[v]++);
+                const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+                document.getElementById("result-title").textContent = PROFILES[top].title;
+                document.getElementById("result-summary").textContent = PROFILES[top].summary;
+                document.getElementById("quiz-result").classList.add("is-visible");
+            });
+            document.getElementById("reset-quiz").addEventListener("click", () => document.getElementById("quiz-result").classList.remove("is-visible"));
+            document.getElementById("newsletter-form").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); alert("Subscribed!"); });
+        })();
+    </script>
+</body>
+</html>

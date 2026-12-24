@@ -18,7 +18,7 @@
 | :--- | :--- | :--- |
 | `index.html` | Landing page | Navigation hub & brand entry point |
 | `about.html` | Coach bio & pillars | Heal, Align, Maintain + direct 1:1 & quiz CTAs |
-| `sessions.html` | 1:1 booking | Single sessions & packages ($95–$510) with banner cards |
+| `sessions.html` | 1:1 booking | Single sessions & packages with banner cards |
 | `offers.html` | Programs & pathways | Custom SVG icons for 5 coaching tracks |
 | `quiz.html` | Attachment quiz | 12 interactive questions, blend/tie logic, score breakdown |
 | `blog.html` | Essays & notes | Filtering, search, and an accessible reader modal |

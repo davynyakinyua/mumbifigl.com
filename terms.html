@@ -9,23 +9,55 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
     <link rel="icon" href="./static/img/logo-640x640.png" sizes="640x640" type="image/png">
     <style>
-        :root { --header-bg: #dbb049; --main-bg: #f3b81b; --container-bg: #d5a22a; --footer-top-bg: #d8a735; --footer-bg: #b89014; --pill-bg: #f2f2ed; --forest-btn: #244630; --ink-dark: #151513; --ink-brown: #8a4c00; --ink-light: #f2f2ed; --font-sans: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --font-display: "Special Elite", Georgia, serif; --radius-btn: 0.6rem; --shadow-soft: 0 8px 24px rgba(21, 21, 19, 0.12); }
+        :root {
+            --header-bg: #dbb049;
+            --main-bg: #f3b81b;
+            --container-bg: #d5a22a;
+            --footer-top-bg: #d8a735;
+            --footer-bg: #b89014;
+            --pill-bg: #f2f2ed;
+            --forest-btn: #244630;
+            --ink-dark: #151513;
+            --ink-brown: #8a4c00;
+            --ink-light: #f2f2ed;
+            --font-sans: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-display: "Special Elite", Georgia, serif;
+            --radius-btn: 0.6rem;
+            --shadow-soft: 0 8px 24px rgba(21, 21, 19, 0.12);
+        }
+
         *, *::before, *::after { box-sizing: border-box; }
-        body { margin: 0; line-height: 1.65; font-family: var(--font-sans); color: var(--ink-dark); background: var(--main-bg); min-height: 100vh; display: flex; flex-direction: column; }
+        body {
+            margin: 0;
+            line-height: 1.65;
+            font-family: var(--font-sans);
+            color: var(--ink-dark);
+            background: var(--main-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
         a { text-decoration: none; color: inherit; }
         img { display: block; max-width: 100%; }
-        .header { background: var(--header-bg); padding: 0.75rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid rgba(21,21,19,.08); }
+        :focus-visible { outline: 3px solid var(--forest-btn); outline-offset: 3px; }
+        .hp-field { display: none; }
+
+        .header { background: var(--header-bg); padding: 0.75rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid rgba(21, 21, 19, 0.08); }
         .nav-container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1120px; margin: 0 auto; flex-wrap: wrap; }
         .logo { width: clamp(48px, 7vw, 76px); border-radius: 12px; }
         .nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-weight: 700; }
         .nav a { padding: 0.35rem 0.75rem; border-radius: var(--radius-btn); }
-        .nav a:hover, .nav a[aria-current="page"] { background: rgba(21,21,19,.12); }
+        .nav a:hover, .nav a[aria-current="page"] { background: rgba(21, 21, 19, 0.12); }
         .menu-toggle { display: none; background: var(--ink-dark); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.45rem 0.75rem; font-weight: 700; cursor: pointer; }
+
         .main { flex: 1; padding: 2rem clamp(1rem, 3vw, 2rem); }
         .legal-wrap { width: min(860px, 100%); margin: 0 auto; background: var(--container-bg); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); }
         .legal-card { background: var(--pill-bg); border-radius: 1rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: var(--shadow-soft); display: grid; gap: 0.9rem; }
         .legal-card h1 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); letter-spacing: 0.1em; }
         .legal-card h2 { margin: 0.5rem 0 0; font-size: 1.1rem; color: var(--ink-brown); }
+        .legal-card p { margin: 0; }
+        .legal-card a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
         .footer { display: flex; flex-direction: column; width: 100%; }
         .footer-follow-band { background-color: var(--footer-top-bg); padding: 1.15rem 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
         .footer-follow-heading { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.55rem); letter-spacing: 0.24em; color: var(--ink-dark); font-weight: 400; }
@@ -41,20 +73,159 @@
         .subscribe-form input { flex: 1 1 200px; min-width: 170px; background-color: var(--ink-dark); color: var(--ink-light); padding: 0.7rem 1rem; border: none; border-radius: 0.45rem; font-size: 0.95rem; }
         .subscribe-form input::placeholder { color: rgba(140, 128, 96, 0.72); }
         .subscribe-form button { background-color: var(--forest-btn); color: var(--ink-light); padding: 0.7rem 1.45rem; border-radius: 999px; font-weight: 600; cursor: pointer; border: none; white-space: nowrap; }
+        .subscribe-form button:disabled { opacity: 0.65; cursor: not-allowed; }
         .footer-globe { width: 34px; height: 34px; color: var(--ink-dark); display: inline-flex; align-items: center; justify-content: center; margin-top: 0.15rem; }
         .footer-globe svg { width: 32px; height: 32px; }
         .footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-top: 0.1rem; }
         .footer-legal a { color: var(--ink-dark); font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
-        @media (max-width: 680px) { .menu-toggle { display: inline-flex; } .nav { display: none; width: 100%; flex-direction: column; } .nav.is-open { display: flex; } .footer-follow-heading, .footer-email-heading { letter-spacing: 0.12em; } }
+
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            background: var(--ink-dark);
+            color: var(--ink-light);
+            padding: 0.8rem 1.1rem;
+            border-radius: var(--radius-btn);
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 1100;
+        }
+        .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 680px) {
+            .menu-toggle { display: inline-flex; }
+            .nav { display: none; width: 100%; flex-direction: column; }
+            .nav.is-open { display: flex; }
+            .footer-follow-heading, .footer-email-heading { letter-spacing: 0.12em; }
+        }
     </style>
 </head>
 <body>
-    <header class="header"><div class="nav-container"><a href="./index.html"><img class="logo" src="./static/img/logo-640x640.png" alt="Logo"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav class="nav" id="primary-nav"><a href="./index.html">Home</a><a href="./quiz.html">Quiz</a><a href="./blog.html">Blog</a><a href="./about.html">About</a><a href="./sessions.html">Sessions 1:1</a><a href="./offers.html">My Offers</a></nav></div></header>
-    <main class="main"><section class="legal-wrap"><article class="legal-card"><h1>Terms of Service</h1><p><strong>Effective Date:</strong> December 21, 2026 · <strong>Contact:</strong> coach@mumbifigl.com</p><p>Coaching sessions, The Alignment Sanctum discussions, journals, and quiz results are educational and spiritual guidance—not licensed medical or clinical therapy.</p><h2>Bookings &amp; Conduct</h2><p>Session requests are subject to availability. Please give at least 24 hours' notice to reschedule and keep all community spaces respectful.</p></article></section></main>
+    <header class="header">
+        <div class="nav-container">
+            <a href="./index.html" aria-label="Divine Alignment Coaching Home"><img class="logo" src="./static/img/logo-640x640.png" alt="Logo"></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+            <nav class="nav" id="primary-nav" aria-label="Primary Navigation">
+                <a href="./index.html">Home</a>
+                <a href="./quiz.html">Quiz</a>
+                <a href="./blog.html">Blog</a>
+                <a href="./about.html">About</a>
+                <a href="./sessions.html">Sessions 1:1</a>
+                <a href="./offers.html">My Offers</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="legal-wrap">
+            <article class="legal-card">
+                <h1>Terms of Service</h1>
+                <p><strong>Effective Date:</strong> December 21, 2026 · <strong>Contact:</strong> <a href="mailto:coach@mumbifigl.com">coach@mumbifigl.com</a></p>
+                <p>Coaching sessions, The Alignment Sanctum discussions, journals, and quiz results are educational and spiritual guidance—not licensed medical or clinical therapy.</p>
+                <h2>Bookings &amp; Conduct</h2>
+                <p>Session requests are subject to availability. Please give at least 24 hours' notice to reschedule and keep all community spaces respectful.</p>
+            </article>
+        </section>
+    </main>
+
     <footer class="footer">
-        <div class="footer-follow-band"><h4 class="footer-follow-heading">Follow Me</h4><div class="footer-socials"><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.7V22h2.8z"/></svg></a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.2-3.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a></div></div>
-        <div class="footer-main-band"><div class="footer-logo-wrap"><img src="./static/logo/400PngdpiLogo-150x150.png" alt="Mumbi logo"></div><p class="footer-tagline">mumbifigl- inspires authentic self</p><p class="footer-email-link"><a href="mailto:coach@mumbifigl.com">coach@mumbifigl.com</a></p><a href="https://www.alignmentsanctum.com/" target="_blank" rel="noopener noreferrer" class="footer-sanctum-link">Join The Divine Alignment Sanctum🌻🌻🌻</a><h4 class="footer-email-heading">Join My Email List</h4><form class="subscribe-form" id="newsletter-form"><input type="text" name="name" placeholder="Name" required><input type="email" name="email" placeholder="Email" required><button type="submit">Subscribe</button></form><span class="footer-globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.5" ry="9.5"></ellipse><line x1="2.5" y1="12" x2="21.5" y2="12"></line></svg></span><div class="footer-legal"><a href="./terms.html" aria-current="page">Terms of Service</a><a href="./privacy.html">Privacy Policy</a></div></div>
+        <div class="footer-follow-band">
+            <p class="footer-follow-heading">Follow Me</p>
+            <div class="footer-socials" aria-label="Social Media Links">
+                <a href="https://youtube.com/@coachmumbifigl" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+                <a href="https://facebook.com/groups/671915874530277/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.7V22h2.8z"/></svg></a>
+                <a href="https://instagram.com/coachmumbifigl" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.2-3.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
+            </div>
+        </div>
+        <div class="footer-main-band">
+            <div class="footer-logo-wrap"><img src="./static/logo/400PngdpiLogo-150x150.png" alt="Mumbi logo"></div>
+            <p class="footer-tagline">mumbifigl- inspires authentic self</p>
+            <p class="footer-email-link"><a href="mailto:coach@mumbifigl.com">coach@mumbifigl.com</a></p>
+            <a href="https://www.alignmentsanctum.com/" target="_blank" rel="noopener noreferrer" class="footer-sanctum-link">Join The Divine Alignment Sanctum🌻🌻🌻</a>
+            <p class="footer-email-heading">Join My Email List</p>
+            <form class="subscribe-form" id="newsletter-form" action="https://formsubmit.co/ajax/346eb68ef6b118883da385074706a0a4" method="POST">
+                <input type="hidden" name="_subject" value="New Newsletter Signup - Divine Alignment Coaching">
+                <input type="hidden" name="_template" value="table">
+                <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+            <span class="footer-globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.5" ry="9.5"></ellipse><line x1="2.5" y1="12" x2="21.5" y2="12"></line></svg></span>
+            <div class="footer-legal">
+                <a href="./terms.html" aria-current="page">Terms of Service</a>
+                <a href="./privacy.html">Privacy Policy</a>
+            </div>
+        </div>
     </footer>
-    <script>document.querySelector(".menu-toggle")?.addEventListener("click", () => document.getElementById("primary-nav").classList.toggle("is-open")); document.getElementById("newsletter-form").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); alert("Subscribed!"); });</script>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (() => {
+            const toggle = document.querySelector(".menu-toggle");
+            const nav = document.getElementById("primary-nav");
+            const toast = document.getElementById("toast");
+            let toastTimer;
+
+            const showToast = (msg) => {
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.add("is-visible");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3200);
+            };
+
+            toggle?.addEventListener("click", () => {
+                const open = nav.classList.toggle("is-open");
+                toggle.setAttribute("aria-expanded", String(open));
+            });
+
+            const newsletterForm = document.getElementById("newsletter-form");
+            newsletterForm?.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const submitBtn = newsletterForm.querySelector('[type="submit"]');
+                const formData = new FormData(newsletterForm);
+                const subscriberName = String(formData.get("name") || "friend").trim() || "friend";
+
+                if (window.location.protocol === "file:") {
+                    newsletterForm.submit();
+                    return;
+                }
+
+                if (submitBtn) submitBtn.disabled = true;
+
+                try {
+                    const response = await fetch(newsletterForm.action, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Accept: "application/json"
+                        },
+                        body: JSON.stringify(Object.fromEntries(formData.entries()))
+                    });
+
+                    const payload = await response.json().catch(() => ({}));
+                    const isSuccess = response.ok && payload.success !== false && payload.success !== "false";
+
+                    if (!isSuccess) {
+                        throw new Error(payload.message || "Could not subscribe. Please try again.");
+                    }
+
+                    newsletterForm.reset();
+                    showToast(`Welcome, ${subscriberName}. You are subscribed to Divine Alignment notes.`);
+                } catch (error) {
+                    showToast(error instanceof Error ? error.message : "Network error. Please try again.");
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

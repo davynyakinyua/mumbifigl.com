@@ -10,37 +10,71 @@
     <link rel="icon" href="./static/img/logo-640x640.png" sizes="640x640" type="image/png">
     <style>
         :root {
-            --header-bg: #dbb049; --main-bg: #f3b81b; --container-bg: #d5a22a; --footer-top-bg: #d8a735; --footer-bg: #b89014;
-            --pill-bg: #f2f2ed; --gold-btn: #cf950c; --forest-btn: #244630; --ink-dark: #151513; --ink-brown: #8a4c00; --ink-light: #f2f2ed;
+            --header-bg: #dbb049;
+            --main-bg: #f3b81b;
+            --container-bg: #d5a22a;
+            --footer-top-bg: #d8a735;
+            --footer-bg: #b89014;
+            --pill-bg: #f2f2ed;
+            --gold-btn: #cf950c;
+            --forest-btn: #244630;
+            --ink-dark: #151513;
+            --ink-brown: #8a4c00;
+            --ink-light: #f2f2ed;
             --font-sans: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --font-display: "Special Elite", Georgia, serif; --radius-btn: 0.6rem; --shadow-soft: 0 8px 24px rgba(21, 21, 19, 0.12);
+            --font-display: "Special Elite", Georgia, serif;
+            --radius-btn: 0.6rem;
+            --shadow-soft: 0 8px 24px rgba(21, 21, 19, 0.12);
         }
+
         *, *::before, *::after { box-sizing: border-box; }
-        body { margin: 0; font-family: var(--font-sans); color: var(--ink-dark); background: var(--main-bg); min-height: 100vh; display: flex; flex-direction: column; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            color: var(--ink-dark);
+            background: var(--main-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
         a { text-decoration: none; color: inherit; }
-        .header { background: var(--header-bg); padding: 0.75rem clamp(1rem, 4vw, 2.5rem) 1rem; border-bottom: 1px solid rgba(21,21,19,.08); }
+        :focus-visible { outline: 3px solid var(--forest-btn); outline-offset: 3px; }
+        .hp-field { display: none; }
+
+        .header { background: var(--header-bg); padding: 0.75rem clamp(1rem, 4vw, 2.5rem) 1rem; border-bottom: 1px solid rgba(21, 21, 19, 0.08); }
         .nav-container { display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; gap: 1rem; flex-wrap: wrap; }
-        .logo { width: clamp(48px, 7vw, 76px); border-radius: 12px; }
+        .logo { width: clamp(48px, 7vw, 76px); border-radius: 12px; display: block; }
         .nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-weight: 700; }
         .nav a { padding: 0.35rem 0.75rem; border-radius: var(--radius-btn); }
-        .nav a:hover, .nav a[aria-current="page"] { background: rgba(21,21,19,.12); }
+        .nav a:hover, .nav a[aria-current="page"] { background: rgba(21, 21, 19, 0.12); }
         .menu-toggle { display: none; background: var(--ink-dark); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.45rem 0.75rem; font-weight: 700; cursor: pointer; }
+
         .main { flex: 1; padding: 2rem clamp(1rem, 3vw, 2rem); }
         .blog-wrap { width: min(1040px, 100%); margin: 0 auto; background: var(--container-bg); padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 1.5rem; display: grid; gap: 1.25rem; }
         .blog-wrap h1 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); }
+
         .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
         .controls input { padding: 0.55rem 0.85rem; border-radius: var(--radius-btn); border: none; min-width: 220px; }
         .filter-btn { background: var(--pill-bg); color: var(--ink-dark); border: none; border-radius: var(--radius-btn); padding: 0.5rem 0.9rem; font-weight: 700; cursor: pointer; }
         .filter-btn.is-active { background: var(--forest-btn); color: var(--ink-light); }
+
         .posts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
         .post-card { background: var(--pill-bg); border-radius: 1rem; padding: 1.25rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.65rem; align-content: start; }
         .post-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--ink-brown); letter-spacing: 0.08em; }
         .post-card h2 { margin: 0; font-size: 1.15rem; }
+        .post-excerpt { margin: 0; }
+        .empty-state { margin: 0; background: var(--pill-bg); padding: 1rem 1.25rem; border-radius: 0.75rem; }
         .gold-button { background: var(--gold-btn); color: var(--ink-dark); border: none; border-radius: var(--radius-btn); padding: 0.55rem 1rem; font-weight: 700; cursor: pointer; justify-self: start; }
-        .reader-backdrop { position: fixed; inset: 0; background: rgba(21,21,19,.72); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 1000; }
+
+        .reader-backdrop { position: fixed; inset: 0; background: rgba(21, 21, 19, 0.72); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 1000; }
         .reader-backdrop.is-open { display: flex; }
         .reader-card { background: var(--pill-bg); width: min(640px, 100%); border-radius: 1rem; padding: 1.5rem; display: grid; gap: 0.75rem; max-height: 85vh; overflow-y: auto; }
+        .reader-header { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+        .reader-title { margin: 0; }
+        .reader-body { margin: 0; white-space: pre-line; }
         .btn-forest { background: var(--forest-btn); color: var(--ink-light); border: none; border-radius: var(--radius-btn); padding: 0.5rem 1rem; font-weight: 700; cursor: pointer; }
+
         .footer { display: flex; flex-direction: column; width: 100%; }
         .footer-follow-band { background-color: var(--footer-top-bg); padding: 1.15rem 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
         .footer-follow-heading { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.55rem); letter-spacing: 0.24em; color: var(--ink-dark); font-weight: 400; }
@@ -56,86 +90,296 @@
         .subscribe-form input { flex: 1 1 200px; min-width: 170px; background-color: var(--ink-dark); color: var(--ink-light); padding: 0.7rem 1rem; border: none; border-radius: 0.45rem; font-size: 0.95rem; }
         .subscribe-form input::placeholder { color: rgba(140, 128, 96, 0.72); }
         .subscribe-form button { background-color: var(--forest-btn); color: var(--ink-light); padding: 0.7rem 1.45rem; border-radius: 999px; font-weight: 600; cursor: pointer; border: none; white-space: nowrap; }
+        .subscribe-form button:disabled { opacity: 0.65; cursor: not-allowed; }
         .footer-globe { width: 34px; height: 34px; color: var(--ink-dark); display: inline-flex; align-items: center; justify-content: center; margin-top: 0.15rem; }
         .footer-globe svg { width: 32px; height: 32px; }
         .footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-top: 0.1rem; }
         .footer-legal a { color: var(--ink-dark); font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
-        @media (max-width: 680px) { .menu-toggle { display: inline-flex; } .nav { display: none; width: 100%; flex-direction: column; } .nav.is-open { display: flex; } .footer-follow-heading, .footer-email-heading { letter-spacing: 0.12em; } }
+
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            background: var(--ink-dark);
+            color: var(--ink-light);
+            padding: 0.8rem 1.1rem;
+            border-radius: var(--radius-btn);
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 1100;
+        }
+        .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 680px) {
+            .menu-toggle { display: inline-flex; }
+            .nav { display: none; width: 100%; flex-direction: column; }
+            .nav.is-open { display: flex; }
+            .footer-follow-heading, .footer-email-heading { letter-spacing: 0.12em; }
+        }
     </style>
 </head>
 <body>
     <header class="header">
         <div class="nav-container">
-            <a href="./index.html"><img class="logo" src="./static/img/logo-640x640.png" alt="Logo"></a>
+            <a href="./index.html" aria-label="Divine Alignment Coaching Home"><img class="logo" src="./static/img/logo-640x640.png" alt="Logo"></a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-            <nav class="nav" id="primary-nav">
-                <a href="./index.html">Home</a><a href="./quiz.html">Quiz</a><a href="./blog.html" aria-current="page">Blog</a>
-                <a href="./about.html">About</a><a href="./sessions.html">Sessions 1:1</a><a href="./offers.html">My Offers</a>
+            <nav class="nav" id="primary-nav" aria-label="Primary Navigation">
+                <a href="./index.html">Home</a>
+                <a href="./quiz.html">Quiz</a>
+                <a href="./blog.html" aria-current="page">Blog</a>
+                <a href="./about.html">About</a>
+                <a href="./sessions.html">Sessions 1:1</a>
+                <a href="./offers.html">My Offers</a>
             </nav>
         </div>
     </header>
+
     <main class="main">
         <section class="blog-wrap">
-            <div><h1>Alignment Journal &amp; Essays</h1><p>Reflections on inner work, godly standards, emotional stewardship, and conscious creating.</p></div>
-            <div class="controls">
-                <input type="search" id="blog-search" placeholder="Search articles...">
-                <button type="button" class="filter-btn is-active" data-category="all">All</button>
-                <button type="button" class="filter-btn" data-category="inner-work">Inner Work</button>
-                <button type="button" class="filter-btn" data-category="relationships">Relationships</button>
-                <button type="button" class="filter-btn" data-category="faith">Faith &amp; Standard</button>
+            <div>
+                <h1>Alignment Journal &amp; Essays</h1>
+                <p>Reflections on inner work, godly standards, emotional stewardship, and conscious creating.</p>
             </div>
-            <div class="posts-grid" id="posts-grid"></div>
+            <div class="controls" role="group" aria-label="Filter articles">
+                <input type="search" id="blog-search" placeholder="Search articles..." aria-label="Search articles">
+                <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-category="inner-work" aria-pressed="false">Inner Work</button>
+                <button type="button" class="filter-btn" data-category="relationships" aria-pressed="false">Relationships</button>
+                <button type="button" class="filter-btn" data-category="faith" aria-pressed="false">Faith &amp; Standard</button>
+            </div>
+            <div class="posts-grid" id="posts-grid" aria-live="polite"></div>
         </section>
     </main>
-    <div class="reader-backdrop" id="reader-modal" role="dialog" aria-modal="true">
+
+    <div class="reader-backdrop" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title">
         <article class="reader-card">
-            <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;"><span class="post-tag" id="reader-tag"></span><button type="button" class="btn-forest" id="close-reader">Close</button></div>
-            <h2 id="reader-title" style="margin:0;"></h2><p id="reader-body" style="margin:0;white-space:pre-line;"></p>
+            <div class="reader-header">
+                <span class="post-tag" id="reader-tag"></span>
+                <button type="button" class="btn-forest" id="close-reader">Close</button>
+            </div>
+            <h2 class="reader-title" id="reader-title"></h2>
+            <p class="reader-body" id="reader-body"></p>
         </article>
     </div>
+
     <footer class="footer">
-        <div class="footer-follow-band"><h4 class="footer-follow-heading">Follow Me</h4><div class="footer-socials"><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.7V22h2.8z"/></svg></a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.2-3.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a></div></div>
+        <div class="footer-follow-band">
+            <p class="footer-follow-heading">Follow Me</p>
+            <div class="footer-socials" aria-label="Social Media Links">
+                <a href="https://youtube.com/@coachmumbifigl" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+                <a href="https://facebook.com/groups/671915874530277/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.7V22h2.8z"/></svg></a>
+                <a href="https://instagram.com/coachmumbifigl" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.2-3.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
+            </div>
+        </div>
         <div class="footer-main-band">
             <div class="footer-logo-wrap"><img src="./static/logo/400PngdpiLogo-150x150.png" alt="Mumbi logo"></div>
             <p class="footer-tagline">mumbifigl- inspires authentic self</p>
             <p class="footer-email-link"><a href="mailto:coach@mumbifigl.com">coach@mumbifigl.com</a></p>
             <a href="https://www.alignmentsanctum.com/" target="_blank" rel="noopener noreferrer" class="footer-sanctum-link">Join The Divine Alignment Sanctum🌻🌻🌻</a>
-            <h4 class="footer-email-heading">Join My Email List</h4>
-            <form class="subscribe-form" id="newsletter-form"><input type="text" name="name" placeholder="Name" required><input type="email" name="email" placeholder="Email" required><button type="submit">Subscribe</button></form>
+            <p class="footer-email-heading">Join My Email List</p>
+            <form class="subscribe-form" id="newsletter-form" action="https://formsubmit.co/ajax/346eb68ef6b118883da385074706a0a4" method="POST">
+                <input type="hidden" name="_subject" value="New Newsletter Signup - Divine Alignment Coaching">
+                <input type="hidden" name="_template" value="table">
+                <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <button type="submit">Subscribe</button>
+            </form>
             <span class="footer-globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.5" ry="9.5"></ellipse><line x1="2.5" y1="12" x2="21.5" y2="12"></line></svg></span>
-            <div class="footer-legal"><a href="./terms.html">Terms of Service</a><a href="./privacy.html">Privacy Policy</a></div>
+            <div class="footer-legal">
+                <a href="./terms.html">Terms of Service</a>
+                <a href="./privacy.html">Privacy Policy</a>
+            </div>
         </div>
     </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
         (() => {
             const POSTS = [
-                { id: 1, category: "inner-work", tag: "Inner Work", title: "Why Silence Is Often a Signal to Align, Not React", excerpt: "Moving from emotional urgency to anchored discernment before speaking.", body: "When relationships or seasons feel quiet, our nervous system often searches for a story to fill the gap.\n\nDivine alignment invites you to pause, audit your expectations, and bring honest prayers before taking action." },
-                { id: 2, category: "relationships", tag: "Relationships", title: "Healing Attachment Patterns Without Losing Your Standard", excerpt: "How grace and clear boundaries work together in healthy covenant and community.", body: "Grace never requires self-abandonment. Naming anxious or avoidant reflexes allows you to stay present without over-functioning." },
-                { id: 3, category: "faith", tag: "Faith & Standard", title: "Conscious Creating as Faithful Stewardship", excerpt: "Pairing gratitude journals, disciplined habits, and surrendered outcomes.", body: "Conscious creating starts with honoring what is already entrusted to you—your time, your peace, and your daily commitments." }
+                {
+                    id: 1,
+                    category: "inner-work",
+                    tag: "Inner Work",
+                    title: "Why Silence Is Often a Signal to Align, Not React",
+                    excerpt: "Moving from emotional urgency to anchored discernment before speaking.",
+                    body: "When relationships or seasons feel quiet, our nervous system often searches for a story to fill the gap.\n\nDivine alignment invites you to pause, audit your expectations, and bring honest prayers before taking action."
+                },
+                {
+                    id: 2,
+                    category: "relationships",
+                    tag: "Relationships",
+                    title: "Healing Attachment Patterns Without Losing Your Standard",
+                    excerpt: "How grace and clear boundaries work together in healthy covenant and community.",
+                    body: "Grace never requires self-abandonment. Naming anxious or avoidant reflexes allows you to stay present without over-functioning."
+                },
+                {
+                    id: 3,
+                    category: "faith",
+                    tag: "Faith & Standard",
+                    title: "Conscious Creating as Faithful Stewardship",
+                    excerpt: "Pairing gratitude journals, disciplined habits, and surrendered outcomes.",
+                    body: "Conscious creating starts with honoring what is already entrusted to you—your time, your peace, and your daily commitments."
+                }
             ];
+
             let activeCat = "all";
-            const grid = document.getElementById("posts-grid"), search = document.getElementById("blog-search"), reader = document.getElementById("reader-modal");
-            const render = () => {
-                const q = search.value.trim().toLowerCase();
-                const filtered = POSTS.filter((p) => (activeCat === "all" || p.category === activeCat) && (!q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q)));
-                grid.innerHTML = filtered.length ? filtered.map((p) => `<article class="post-card"><span class="post-tag">${p.tag}</span><h2>${p.title}</h2><p style="margin:0;">${p.excerpt}</p><button type="button" class="gold-button" data-read="${p.id}">Read Essay</button></article>`).join("") : "<p>No articles match your filter.</p>";
-                grid.querySelectorAll("[data-read]").forEach((btn) => btn.addEventListener("click", () => {
-                    const post = POSTS.find((x) => x.id === Number(btn.dataset.read));
-                    document.getElementById("reader-tag").textContent = post.tag;
-                    document.getElementById("reader-title").textContent = post.title;
-                    document.getElementById("reader-body").textContent = post.body;
-                    reader.classList.add("is-open");
-                }));
+            let lastTrigger = null;
+
+            const grid = document.getElementById("posts-grid");
+            const search = document.getElementById("blog-search");
+            const reader = document.getElementById("reader-modal");
+            const readerTag = document.getElementById("reader-tag");
+            const readerTitle = document.getElementById("reader-title");
+            const readerBody = document.getElementById("reader-body");
+            const closeReaderBtn = document.getElementById("close-reader");
+            const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+
+            const toast = document.getElementById("toast");
+            let toastTimer;
+            const showToast = (msg) => {
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.add("is-visible");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3200);
             };
-            document.querySelectorAll(".filter-btn").forEach((btn) => btn.addEventListener("click", () => {
-                document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
-                btn.classList.add("is-active"); activeCat = btn.dataset.category; render();
-            }));
-            search.addEventListener("input", render);
-            document.getElementById("close-reader").addEventListener("click", () => reader.classList.remove("is-open"));
-            reader.addEventListener("click", (e) => { if (e.target === reader) reader.classList.remove("is-open"); });
-            document.querySelector(".menu-toggle")?.addEventListener("click", () => document.getElementById("primary-nav").classList.toggle("is-open"));
-            document.getElementById("newsletter-form").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); alert("Subscribed!"); });
+
+            const openReader = (post, triggerEl) => {
+                lastTrigger = triggerEl;
+                if (readerTag) readerTag.textContent = post.tag;
+                if (readerTitle) readerTitle.textContent = post.title;
+                if (readerBody) readerBody.textContent = post.body;
+                reader?.classList.add("is-open");
+                closeReaderBtn?.focus();
+            };
+
+            const closeReader = () => {
+                reader?.classList.remove("is-open");
+                lastTrigger?.focus();
+                lastTrigger = null;
+            };
+
+            const render = () => {
+                if (!grid || !search) return;
+                const q = search.value.trim().toLowerCase();
+                const filtered = POSTS.filter(
+                    (p) => (activeCat === "all" || p.category === activeCat)
+                        && (!q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q))
+                );
+
+                if (!filtered.length) {
+                    const empty = document.createElement("p");
+                    empty.className = "empty-state";
+                    empty.textContent = "No articles match your filter.";
+                    grid.replaceChildren(empty);
+                    return;
+                }
+
+                const fragment = document.createDocumentFragment();
+                filtered.forEach((p) => {
+                    const card = document.createElement("article");
+                    card.className = "post-card";
+
+                    const tag = document.createElement("span");
+                    tag.className = "post-tag";
+                    tag.textContent = p.tag;
+
+                    const title = document.createElement("h2");
+                    title.textContent = p.title;
+
+                    const excerpt = document.createElement("p");
+                    excerpt.className = "post-excerpt";
+                    excerpt.textContent = p.excerpt;
+
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "gold-button";
+                    btn.textContent = "Read Essay";
+                    btn.addEventListener("click", () => openReader(p, btn));
+
+                    card.append(tag, title, excerpt, btn);
+                    fragment.appendChild(card);
+                });
+
+                grid.replaceChildren(fragment);
+            };
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    filterButtons.forEach((b) => {
+                        const isSelected = b === btn;
+                        b.classList.toggle("is-active", isSelected);
+                        b.setAttribute("aria-pressed", String(isSelected));
+                    });
+                    activeCat = btn.dataset.category || "all";
+                    render();
+                });
+            });
+
+            search?.addEventListener("input", render);
+            closeReaderBtn?.addEventListener("click", closeReader);
+            reader?.addEventListener("click", (e) => {
+                if (e.target === reader) closeReader();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && reader?.classList.contains("is-open")) {
+                    closeReader();
+                }
+            });
+
+            const toggle = document.querySelector(".menu-toggle");
+            const nav = document.getElementById("primary-nav");
+            toggle?.addEventListener("click", () => {
+                const open = nav.classList.toggle("is-open");
+                toggle.setAttribute("aria-expanded", String(open));
+            });
+
+            const newsletterForm = document.getElementById("newsletter-form");
+            newsletterForm?.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const submitBtn = newsletterForm.querySelector('[type="submit"]');
+                const formData = new FormData(newsletterForm);
+                const subscriberName = String(formData.get("name") || "friend").trim() || "friend";
+
+                if (window.location.protocol === "file:") {
+                    newsletterForm.submit();
+                    return;
+                }
+
+                if (submitBtn) submitBtn.disabled = true;
+
+                try {
+                    const response = await fetch(newsletterForm.action, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Accept: "application/json"
+                        },
+                        body: JSON.stringify(Object.fromEntries(formData.entries()))
+                    });
+
+                    const payload = await response.json().catch(() => ({}));
+                    const isSuccess = response.ok && payload.success !== false && payload.success !== "false";
+
+                    if (!isSuccess) {
+                        throw new Error(payload.message || "Could not subscribe. Please try again.");
+                    }
+
+                    newsletterForm.reset();
+                    showToast(`Welcome, ${subscriberName}. You are subscribed to Divine Alignment notes.`);
+                } catch (error) {
+                    showToast(error instanceof Error ? error.message : "Network error. Please try again.");
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            });
+
             render();
         })();
     </script>

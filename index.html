@@ -51,6 +51,8 @@
 
         :focus-visible { outline: 3px solid var(--forest-btn); outline-offset: 3px; }
 
+        .hp-field { display: none; }
+
         .header {
             background-color: var(--header-bg);
             display: flex;
@@ -136,10 +138,12 @@
             padding: 0.75rem clamp(1rem, 3vw, 2rem);
             box-shadow: var(--shadow-soft);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
-            cursor: pointer;
+            cursor: default;
         }
 
-        .content-box:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(21, 21, 19, 0.18); }
+        .content-box--link { cursor: pointer; }
+        .content-box--link:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(21, 21, 19, 0.18); }
+
         .img-container { width: 64px; height: 64px; flex-shrink: 0; overflow: hidden; border-radius: 25%; }
         .img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -153,8 +157,7 @@
         }
 
         .text-container h3 { margin: 0; font-size: clamp(0.95rem, 1.8vw, 1.2rem); }
-        .sanctum-box { background-color: var(--sanctum-bg); cursor: default; }
-        .sanctum-box:hover { transform: none; }
+        .sanctum-box { background-color: var(--sanctum-bg); }
         .text-container.sanctum { color: var(--sanctum-gold); }
 
         .button-container { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-around; align-items: center; width: 100%; }
@@ -171,33 +174,6 @@
             display: inline-block;
         }
 
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(21, 21, 19, 0.7);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            z-index: 1000;
-        }
-
-        .modal-backdrop.is-open { display: flex; }
-
-        .modal-card {
-            background: var(--pill-bg);
-            color: var(--ink-dark);
-            width: min(500px, 100%);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-            display: grid;
-            gap: 1rem;
-        }
-
-        .modal-header { display: flex; justify-content: space-between; align-items: center; }
-        .modal-header h3 { margin: 0; font-family: var(--font-display); color: var(--ink-brown); }
-
         .footer { display: flex; flex-direction: column; width: 100%; }
         .footer-follow-band { background-color: var(--footer-top-bg); padding: 1.15rem 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
         .footer-follow-heading { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.55rem); letter-spacing: 0.24em; color: var(--ink-dark); font-weight: 400; }
@@ -212,7 +188,8 @@
         .subscribe-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; width: min(680px, 100%); }
         .subscribe-form input { flex: 1 1 200px; min-width: 170px; background-color: var(--ink-dark); color: var(--ink-light); padding: 0.7rem 1rem; border: none; border-radius: 0.45rem; font-size: 0.95rem; }
         .subscribe-form input::placeholder { color: rgba(140, 128, 96, 0.72); }
-        .subscribe-form button, .btn-forest { background-color: var(--forest-btn); color: var(--ink-light); padding: 0.7rem 1.45rem; border-radius: 999px; font-weight: 600; cursor: pointer; border: none; white-space: nowrap; }
+        .subscribe-form button { background-color: var(--forest-btn); color: var(--ink-light); padding: 0.7rem 1.45rem; border-radius: 999px; font-weight: 600; cursor: pointer; border: none; white-space: nowrap; }
+        .subscribe-form button:disabled { opacity: 0.65; cursor: not-allowed; }
         .footer-globe { width: 34px; height: 34px; color: var(--ink-dark); display: inline-flex; align-items: center; justify-content: center; margin-top: 0.15rem; }
         .footer-globe svg { width: 32px; height: 32px; }
         .footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-top: 0.1rem; }
@@ -277,15 +254,15 @@
         </section>
 
         <section class="content-container" aria-label="Coaching Pathways">
-            <a class="content-box" href="https://docs.google.com/forms/d/e/1FAIpQLSe0KNq2n349WevDAWO4o22tEsJNixate4KbAj4GJz43fgSCKQ/viewform" target="_blank" rel="noopener noreferrer">
+            <a class="content-box content-box--link" href="https://docs.google.com/forms/d/e/1FAIpQLSe0KNq2n349WevDAWO4o22tEsJNixate4KbAj4GJz43fgSCKQ/viewform" target="_blank" rel="noopener noreferrer">
                 <div class="img-container"><img class="img" src="./static/img/pen.jpeg" alt="Application Form"></div>
                 <div class="text-container"><h3>APPLICATION FORM</h3></div>
             </a>
-            <a class="content-box" href="./sessions.html">
+            <a class="content-box content-box--link" href="./sessions.html">
                 <div class="img-container"><img class="img" src="./static/img/sky.jpeg" alt="Sessions 1:1"></div>
                 <div class="text-container"><h3>SESSIONS 1:1</h3></div>
             </a>
-            <a class="content-box" href="./offers.html">
+            <a class="content-box content-box--link" href="./offers.html">
                 <div class="img-container"><img class="img" src="./static/img/bird.jpeg" alt="My Offers"></div>
                 <div class="text-container"><h3>MY OFFERS</h3></div>
             </a>
@@ -301,11 +278,11 @@
                     <a id="quiz" class="gold-button" href="./quiz.html">Start here</a>
                 </div>
             </div>
-            <a class="content-box" href="https://www.amazon.com/dp/B0BCRTGXVH?ref=cm_sw_r_ffobk_cso_cp_apin_dp_M5D00K8ZTBFZ5WKKV2H9&social_share=cm_sw_r_ffobk_cso_cp_apin_dp_M5D00K8ZTBFZ5WKKV2H9&bestFormat=true&titleSource=true" target="_blank">
+            <a class="content-box content-box--link" href="https://www.amazon.com/dp/B0BCRTGXVH" target="_blank" rel="noopener noreferrer">
                 <div class="img-container"><img class="img" src="./static/img/book.png" alt="Gratitude and Goals Journal"></div>
                 <div class="text-container"><h3>GRATITUDE AND GOALS JOURNAL</h3></div>
             </a>
-            <a class="content-box" href="https://homedelegates.org/" target="_blank">
+            <a class="content-box content-box--link" href="https://homedelegates.org/" target="_blank" rel="noopener noreferrer">
                 <div class="img-container"><img class="img" src="./static/img/hod.jpg" alt="Home of Delegates"></div>
                 <div class="text-container"><h3>HOME OF DELEGATES</h3></div>
             </a>
@@ -314,11 +291,11 @@
 
     <footer class="footer">
         <div class="footer-follow-band">
-            <h4 class="footer-follow-heading">Follow Me</h4>
+            <p class="footer-follow-heading">Follow Me</p>
             <div class="footer-socials" aria-label="Social Media Links">
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.7V22h2.8z"/></svg></a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.2-3.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
+                <a href="https://youtube.com/@coachmumbifigl" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+                <a href="https://facebook.com/groups/671915874530277/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.7V22h2.8z"/></svg></a>
+                <a href="https://instagram.com/coachmumbifigl" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.2-3.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
             </div>
         </div>
         <div class="footer-main-band">
@@ -326,11 +303,11 @@
             <p class="footer-tagline">mumbifigl- inspires authentic self</p>
             <p class="footer-email-link"><a href="mailto:coach@mumbifigl.com">coach@mumbifigl.com</a></p>
             <a href="https://www.alignmentsanctum.com/" target="_blank" rel="noopener noreferrer" class="footer-sanctum-link">Join The Divine Alignment Sanctum🌻🌻🌻</a>
-            <h4 class="footer-email-heading">Join My Email List</h4>
-            <form class="subscribe-form" id="newsletter-form" action="https://formsubmit.co/davy.nya@live.com" method="POST">
+            <p class="footer-email-heading">Join My Email List</p>
+            <form class="subscribe-form" id="newsletter-form" action="https://formsubmit.co/ajax/346eb68ef6b118883da385074706a0a4" method="POST">
                 <input type="hidden" name="_subject" value="New Newsletter Signup - Divine Alignment Coaching">
                 <input type="hidden" name="_template" value="table">
-                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <input type="text" name="name" placeholder="Name" required>
                 <input type="email" name="email" placeholder="Email" required>
                 <button type="submit">Subscribe</button>
@@ -343,20 +320,6 @@
         </div>
     </footer>
 
-    <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3 id="modal-title">Inquiry</h3>
-                <button type="button" class="btn-forest" id="close-modal">Close</button>
-            </div>
-            <form id="modal-form" style="display:grid;gap:0.75rem;">
-                <input type="text" name="fullName" placeholder="Your full name" required style="padding:0.6rem;border-radius:0.5rem;border:1px solid #ccc;">
-                <input type="email" name="email" placeholder="Your email address" required style="padding:0.6rem;border-radius:0.5rem;border:1px solid #ccc;">
-                <textarea name="notes" rows="3" placeholder="Share what you are seeking alignment with..." style="padding:0.6rem;border-radius:0.5rem;border:1px solid #ccc;"></textarea>
-                <button type="submit" class="btn-forest">Submit Request</button>
-            </form>
-        </div>
-    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -364,40 +327,56 @@
             const toggle = document.querySelector(".menu-toggle");
             const nav = document.getElementById("primary-nav");
             const toast = document.getElementById("toast");
-            const modal = document.getElementById("action-modal");
-            const modalTitle = document.getElementById("modal-title");
-            const showToast = (msg) => { toast.textContent = msg; toast.classList.add("is-visible"); clearTimeout(showToast._t); showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 3200); };
-            toggle?.addEventListener("click", () => { const open = nav.classList.toggle("is-open"); toggle.setAttribute("aria-expanded", String(open)); });
-            const openModal = (title) => { modalTitle.textContent = title; modal.classList.add("is-open"); };
-            document.querySelectorAll("[data-modal-trigger]").forEach((el) => el.addEventListener("click", () => openModal(el.dataset.modalTrigger)));
-            document.getElementById("close-modal")?.addEventListener("click", () => modal.classList.remove("is-open"));
-            modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("is-open"); });
-            document.getElementById("modal-form")?.addEventListener("submit", (e) => { e.preventDefault(); modal.classList.remove("is-open"); e.target.reset(); showToast("Request received. Mumbi Figl's team will follow up."); });
+            let toastTimer;
+
+            const showToast = (msg) => {
+                toast.textContent = msg;
+                toast.classList.add("is-visible");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3200);
+            };
+
+            toggle?.addEventListener("click", () => {
+                const open = nav.classList.toggle("is-open");
+                toggle.setAttribute("aria-expanded", String(open));
+            });
 
             const newsletterForm = document.getElementById("newsletter-form");
-            newsletterForm?.addEventListener("submit", async (e) => {
-                e.preventDefault();
+            newsletterForm?.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
                 const submitBtn = newsletterForm.querySelector('[type="submit"]');
-                const data = new FormData(newsletterForm);
-                const name = data.get("name") || "friend";
+                const formData = new FormData(newsletterForm);
+                const subscriberName = String(formData.get("name") || "friend").trim() || "friend";
+
+                if (window.location.protocol === "file:") {
+                    newsletterForm.submit();
+                    return;
+                }
 
                 if (submitBtn) submitBtn.disabled = true;
 
                 try {
-                    const res = await fetch("https://formsubmit.co/ajax/6037e94d1a1680ebd073dae26299019e", {
+                    const response = await fetch(newsletterForm.action, {
                         method: "POST",
-                        body: data,
-                        headers: { Accept: "application/json" }
+                        headers: {
+                            "Content-Type": "application/json",
+                            Accept: "application/json"
+                        },
+                        body: JSON.stringify(Object.fromEntries(formData.entries()))
                     });
 
-                    if (!res.ok) {
-                        throw new Error("Could not subscribe. Please try again.");
+                    const payload = await response.json().catch(() => ({}));
+                    const isSuccess = response.ok && payload.success !== false && payload.success !== "false";
+
+                    if (!isSuccess) {
+                        throw new Error(payload.message || "Could not subscribe. Please try again.");
                     }
 
                     newsletterForm.reset();
-                    showToast(`Welcome, ${name}. You are subscribed to Divine Alignment notes.`);
-                } catch (err) {
-                    showToast(err.message || "Network error. Please try again.");
+                    showToast(`Welcome, ${subscriberName}. You are subscribed to Divine Alignment notes.`);
+                } catch (error) {
+                    showToast(error instanceof Error ? error.message : "Network error. Please try again.");
                 } finally {
                     if (submitBtn) submitBtn.disabled = false;
                 }
